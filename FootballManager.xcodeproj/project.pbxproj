@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2C91746B30C09E3000116810 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 2C91746A30C09E2300116810 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		2CA40A1930A61A0F0027A13B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		2C91746A30C09E2300116810 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		2CA40A0830A61A070027A13B /* FootballManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FootballManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2CA40A1830A61A0F0027A13B /* FootballManagerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FootballManagerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2CA40A2230A61A0F0027A13B /* FootballManagerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FootballManagerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -79,6 +84,7 @@
 				2CA40A1B30A61A0F0027A13B /* FootballManagerTests */,
 				2CA40A2530A61A0F0027A13B /* FootballManagerUITests */,
 				2CA40A0930A61A070027A13B /* Products */,
+				2C91746A30C09E2300116810 /* .gitignore */,
 			);
 			sourceTree = "<group>";
 		};
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2C91746B30C09E3000116810 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

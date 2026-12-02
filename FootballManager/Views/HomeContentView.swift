@@ -72,6 +72,9 @@ struct DashboardCard: View {
         NavigationLink {
             if title == "My Library" {
                 MyLibraryView()
+            } else if title == "Statistics"{
+                StatisticsView()
+                
             } else {
                 DestinationView(title: title, icon: icon)
             }
