@@ -75,6 +75,8 @@ struct DashboardCard: View {
             } else if title == "Statistics"{
                 StatisticsView()
                 
+            }else if title == "What Should I Play?" {
+                WhatShouldIPlayView()
             } else {
                 DestinationView(title: title, icon: icon)
             }
