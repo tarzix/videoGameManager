@@ -1,65 +1,224 @@
+
 import SwiftUI
+
+// MARK: - App Colors
+
+private enum AppColors {
+
+    static let navy = Color(red: 0.067, green: 0.094, blue: 0.153)
+    static let blue = Color(red: 0.14, green: 0.29, blue: 0.58)
+    static let indigo = Color(red: 0.40, green: 0.46, blue: 0.91)
+    static let purple = Color(red: 0.58, green: 0.40, blue: 0.85)
+}
+
+// MARK: - Home Content View
 
 struct HomeContentView: View {
 
-    private let columns = [
-        GridItem(.flexible(), spacing: 16),
-        GridItem(.flexible(), spacing: 16)
-    ]
+    @State private var libraryGames: [LibraryGame] = []
+
+    private let libraryManager = LibraryManager()
 
     var body: some View {
+
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 28) {
 
-                // Header
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Projeto DDM")
-                        .font(.caption)
-                        .fontWeight(.bold)
-                        .tracking(2)
-                        .foregroundStyle(.secondary)
+                // MARK: - Header
 
-                    Text("Your gaming space.")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
+                ZStack(alignment: .leading) {
 
-                    Text("Manage your collection, track your progress and discover what to play next.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    LinearGradient(
+                        colors: [
+                            AppColors.navy,
+                            AppColors.blue,
+                            AppColors.indigo.opacity(0.9)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+
+                    // Decorative controller icon
+                    Image(systemName: "gamecontroller.fill")
+                        .font(.system(size: 115))
+                        .foregroundStyle(.white.opacity(0.09))
+                        .rotationEffect(.degrees(-15))
+                        .offset(x: 185, y: 35)
+
+                    VStack(alignment: .leading, spacing: 12) {
+
+                        Text("VIDEO GAME MANAGER")
+                            .font(.caption.weight(.bold))
+                            .tracking(1.8)
+                            .foregroundStyle(.white.opacity(0.7))
+
+                        Text("Your gaming space.")
+                            .font(.largeTitle.weight(.bold))
+                            .foregroundStyle(.white)
+
+                        Text("Manage your collection, track your progress and discover what to play next.")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.8))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(24)
+                }
+                .frame(maxWidth: .infinity, minHeight: 190)
+                .clipShape(RoundedRectangle(cornerRadius: 26))
+
+                // MARK: - Library Preview
+
+                VStack(alignment: .leading, spacing: 14) {
+
+                    HStack {
+                        Text("From your library")
+                            .font(.title3.weight(.bold))
+
+                        Spacer()
+
+                        NavigationLink {
+                            MyLibraryView()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text("See all")
+                                Image(systemName: "chevron.right")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(AppColors.indigo)
+                        }
+                    }
+
+                    if libraryGames.isEmpty {
+
+                        HStack(spacing: 14) {
+
+                            Image(systemName: "gamecontroller")
+                                .font(.title2)
+                                .foregroundStyle(AppColors.indigo)
+                                .frame(width: 48, height: 48)
+                                .background(AppColors.indigo.opacity(0.12))
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Your collection is waiting!")
+                                    .font(.subheadline.weight(.semibold))
+
+                                Text("Add games to your library to see them here.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.secondarySystemGroupedBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 18))
+
+                    } else {
+
+                        ScrollView(.horizontal, showsIndicators: false) {
+
+                            HStack(alignment: .top, spacing: 14) {
+
+                                ForEach(Array(libraryGames.prefix(6))) { libraryGame in
+
+                                    GameCoverCard(game: libraryGame.game)
+                                }
+                            }
+                            .padding(.vertical, 2)
+                        }
+                    }
                 }
 
-                // Main menu
-                LazyVGrid(columns: columns, spacing: 16) {
+                // MARK: - Main Menu
 
-                    DashboardCard(
-                        title: "My Library",
-                        description: "Explore your game collection.",
-                        icon: "books.vertical.fill",
-                        color: .blue
-                    )
+                VStack(alignment: .leading, spacing: 14) {
 
-                    DashboardCard(
-                        title: "Statistics",
-                        description: "Discover your gaming habits.",
-                        icon: "chart.bar.fill",
-                        color: .green
-                    )
+                    Text("Explore")
+                        .font(.title3.weight(.bold))
 
-                    DashboardCard(
-                        title: "What Should I Play?",
-                        description: "Find your next adventure.",
-                        icon: "shuffle",
-                        color: .orange
-                    )
+                    VStack(spacing: 12) {
+
+                        DashboardCard(
+                            title: "My Library",
+                            description: "Explore your game collection.",
+                            icon: "books.vertical.fill",
+                            color: AppColors.indigo
+                        )
+
+                        DashboardCard(
+                            title: "Statistics",
+                            description: "Discover your gaming habits.",
+                            icon: "chart.bar.fill",
+                            color: AppColors.purple
+                        )
+
+                        DashboardCard(
+                            title: "What Should I Play?",
+                            description: "Find your next adventure.",
+                            icon: "sparkles",
+                            color: AppColors.blue
+                        )
+                    }
                 }
             }
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+            .padding(.bottom, 24)
         }
         .background(Color(.systemGroupedBackground))
         .navigationBarHidden(true)
+        .onAppear {
+            libraryGames = libraryManager.getSavedGames()
+        }
     }
 }
 
+// MARK: - Game Cover Card
+
+struct GameCoverCard: View {
+
+    let game: RAWGGame
+
+    var body: some View {
+
+        VStack(alignment: .leading, spacing: 7) {
+
+            AsyncImage(url: URL(string: game.background_image ?? "")) { phase in
+
+                switch phase {
+
+                case .success(let image):
+                    image
+                        .resizable()
+                        .scaledToFill()
+
+                case .failure, .empty:
+                    ZStack {
+                        Color(.tertiarySystemGroupedBackground)
+
+                        Image(systemName: "gamecontroller.fill")
+                            .font(.title2)
+                            .foregroundStyle(.secondary)
+                    }
+
+                @unknown default:
+                    Color(.tertiarySystemGroupedBackground)
+                }
+            }
+            .frame(width: 105, height: 140)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+
+            Text(game.name)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.primary)
+                .lineLimit(2)
+                .frame(width: 105, alignment: .leading)
+        }
+    }
+}
+
+// MARK: - Dashboard Card
 
 struct DashboardCard: View {
 
@@ -69,76 +228,89 @@ struct DashboardCard: View {
     let color: Color
 
     var body: some View {
+
         NavigationLink {
-            if title == "My Library" {
+
+            switch title {
+
+            case "My Library":
                 MyLibraryView()
-            } else if title == "Statistics"{
+
+            case "Statistics":
                 StatisticsView()
-                
-            }else if title == "What Should I Play?" {
+
+            case "What Should I Play?":
                 WhatShouldIPlayView()
-            } else {
+
+            default:
                 DestinationView(title: title, icon: icon)
             }
+
         } label: {
-            VStack(alignment: .leading, spacing: 14) {
+
+            HStack(spacing: 16) {
 
                 Image(systemName: icon)
-                    .font(.system(size: 28))
+                    .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(color)
+                    .frame(width: 50, height: 50)
+                    .background(color.opacity(0.13))
+                    .clipShape(RoundedRectangle(cornerRadius: 15))
 
-                Text(title)
-                    .font(.headline)
-                    .fontWeight(.bold)
-                    .foregroundStyle(.primary)
-                    .multilineTextAlignment(.leading)
+                VStack(alignment: .leading, spacing: 5) {
 
-                Text(description)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.leading)
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
 
-                Spacer(minLength: 0)
-
-                HStack {
-                    Spacer()
-                    Image(systemName: "arrow.up.right")
-                        .foregroundStyle(color)
+                    Text(description)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+
+                Spacer(minLength: 8)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.tertiary)
             }
             .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 175, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(.secondarySystemGroupedBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .overlay {
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(color.opacity(0.12), lineWidth: 1)
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
     }
-    
-    // MARK: - Temporary Destination
-
-    struct DestinationView: View {
-
-        let title: String
-        let icon: String
-
-        var body: some View {
-            VStack(spacing: 16) {
-                Image(systemName: icon)
-                    .font(.system(size: 50))
-                    .foregroundStyle(.blue)
-
-                Text(title)
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-
-                Text("This section will be implemented soon.")
-                    .foregroundStyle(.secondary)
-            }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
-        }
-    }
-
 }
 
+// MARK: - Temporary Destination
 
+struct DestinationView: View {
+
+    let title: String
+    let icon: String
+
+    var body: some View {
+
+        VStack(spacing: 16) {
+
+            Image(systemName: icon)
+                .font(.system(size: 50))
+                .foregroundStyle(AppColors.indigo)
+
+            Text(title)
+                .font(.largeTitle.weight(.bold))
+
+            Text("This section will be implemented soon.")
+                .foregroundStyle(.secondary)
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
