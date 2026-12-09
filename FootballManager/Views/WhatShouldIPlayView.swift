@@ -8,7 +8,7 @@ struct WhatShouldIPlayView: View {
     @State private var errorMessage: String?
 
     private let libraryManager = LibraryManager()
-    private let geminiService = GeminiAPIService()
+    private let openRouterAPIService = OpenRouterAPIService()
 
     private let blue = Color(red: 0.14, green: 0.29, blue: 0.58)
     private let indigo = Color(red: 0.40, green: 0.46, blue: 0.91)
@@ -186,7 +186,7 @@ struct WhatShouldIPlayView: View {
         do {
             let context = libraryManager.getRecommendationContext()
 
-            recommendations = try await geminiService.generateRecommendations(
+            recommendations = try await openRouterAPIService.generateRecommendations(
                 topGenres: context.topGenres,
                 backlogGenres: context.backlogGenres,
                 wishlistGenres: context.wishlistGenres,

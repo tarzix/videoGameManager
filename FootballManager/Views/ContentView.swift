@@ -12,7 +12,7 @@ struct ContentView: View {
                 Label("Home", systemImage: "house")
             }
 
-            RAWGAPITestView()
+            DiscoverGamesView()
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass")
                 }

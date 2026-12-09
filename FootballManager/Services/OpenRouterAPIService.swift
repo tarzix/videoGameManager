@@ -1,7 +1,7 @@
 
 import Foundation
 
-class GeminiAPIService {
+class OpenRouterAPIService {
 
     private let baseURL = APIConfig.openRouterBaseURL
     private let apiKey = APIConfig.openRouterAPIKey

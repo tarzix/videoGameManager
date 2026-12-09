@@ -1,7 +1,6 @@
-
 import SwiftUI
 
-struct RAWGAPITestView: View {
+struct DiscoverGamesView: View {
 
     @State private var searchText = ""
     @State private var games: [RAWGGame] = []
@@ -220,5 +219,5 @@ private struct SearchGameRow: View {
 }
 
 #Preview {
-    RAWGAPITestView()
+    DiscoverGamesView()
 }
